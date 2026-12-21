@@ -471,6 +471,9 @@ function start(d){
       if(cur&&!M.has(cur)&&loadedM){cur=null;sel=null}
       pickCur();renderAll()},()=>{clearTimeout(lt);stat('Collegamento ai dati interrotto: ricarica la pagina più tardi.',1)});
   })()}
+/* fuori da Claude: copia dell'app sul dispositivo per usarla senza internet */
+if(!window.claude&&'serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
 const H0=window.claude?.hot;
 H0&&H0.ready?H0.ready(start):start(H0?.data??{});
 }
